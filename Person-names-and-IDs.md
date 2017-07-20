@@ -47,6 +47,7 @@ When an error is discovered in a person name, or a more complete form of a name 
 4. Now change the `<id>` element to reflect the new name. 
 5. Change the filename of the copied file to match the new ID, by right-clicking on the copied file in the Project pane, selecting `Rename`, entering the new filename into the Project pane, and hitting return. (oXygen will present a dialog window; uncheck the checkbox "Update references..." and select the `Rename` button.)
 6. Validate the file to ensure all schema checks pass.
-7. Select `Upload current file to history.state.gov` to upload the file to the public website. 
-8. Return to the original file in oXygen. Select `Delete current file from history.state.gov` to remove the old file.
-9. Commit the changes with GitHub Desktop.
+7. Update all references to the old ID to match the new ID. In the Project pane, right-click on the `pocom` folder and select `Find/Replace in File(s)`. Enter the old ID in the `Text to find` field, the new ID in the `Replace with` field, and select the `Replace All` button. In the following dialog that appears, select `Preview`, which will let you review all of the changes to ensure there are no false positives. When you're sure the changes are all correct, select `OK` to complete the replace operation.
+8. Select `Upload current file to history.state.gov` to upload all changed files to the public website. 
+9. Return to the original file in oXygen. Select `Delete current file from history.state.gov` to remove the old file.
+10. Commit the changes to the POCOM GitHub repository using GitHub Desktop.
