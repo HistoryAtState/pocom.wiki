@@ -33,11 +33,17 @@ Notice:
 
 ## Fixing errors
 
-When an error is discovered in a person name, or a more complete form of a name is discovered, we update both the name and the ID. Updating the `<persName>` elements is straightforward—just change the text—but changing the person's ID is somewhat cumbersome. The procedure is as follows:
+When an error is discovered in a person name, or a more complete form of a name is discovered, we update both the name and the ID. Updating the `<persName>` elements is straightforward—just change the text—but changing the person's ID is somewhat cumbersome. The procedure is as follows—please follow the order exactly:
 
 1. Do not directly change the source file. Instead, make a copy and make your changes to the new file. To make a copy, find the original file in the oXygen Project pane. Right-click on it file, and select `Copy`. Right-click on it again, and select `Paste`. A copy of the file will appear beneath the original, with `- Copy` appended to the filename. Open the copy in oXygen.
 2. Make any necessary changes to the `<persName>` elements.
-3. Before making changes to the `<id>` element, paste this into the file: `<old-ids><old-id> </old-id></old-ids>`. Paste the original ID into this file (just the text, not the `<id>` tags).
+3. Before making any changes to the `<id>` element, paste this into the file, just beneath the `<id>` element:
+
+        <old-ids>
+            <old-id></old-id>
+        </old-ids>
+
+    Paste the original ID into the new `<old-id>` element (that is, just the ID text, not the `<id>` open and close tags).
 4. Now change the `<id>` element to reflect the new name. 
 5. Change the filename of the copied file to match the new ID, by right-clicking on the copied file in the Project pane, selecting `Rename`, entering the new filename into the Project pane, and hitting return. (oXygen will present a dialog window; uncheck the checkbox "Update references..." and select the `Rename` button.)
 6. Validate the file to ensure all schema checks pass.
